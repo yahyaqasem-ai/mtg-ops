@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>غرفة عمليات المذاق المغربي</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="المذاق المغربي">
+  <meta name="theme-color" content="#0f5132">
+  <style>
+    :root {
+      --bg-top: #092c1c;
+      --bg-mid: #0f5132;
+      --bg-bot: #071e14;
+      --gold: #d4af37;
+      --gold-light: #f0d57a;
+      --text: #f8faf9;
+      --muted: #b9d4c7;
+      --card: rgba(7, 30, 20, 0.72);
+      --border: rgba(212, 175, 55, 0.28);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      height: 100%;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Arabic", "Segoe UI", Tahoma, Arial, sans-serif;
+      background: radial-gradient(circle at 50% 18%, #156d45 0%, var(--bg-mid) 36%, var(--bg-top) 75%, var(--bg-bot) 100%);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      -webkit-font-smoothing: antialiased;
+    }
+    .card {
+      width: 100%;
+      max-width: 390px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 32px 24px 26px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+    .icon-wrap {
+      width: 96px;
+      height: 96px;
+      margin: 0 auto 18px;
+      border-radius: 24px;
+      overflow: hidden;
+      border: 2px solid rgba(212, 175, 55, 0.55);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.42);
+    }
+    .icon-wrap img {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    h1 {
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      margin-bottom: 6px;
+    }
+    .sub {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+    .btn {
+      width: 100%;
+      border: none;
+      border-radius: 16px;
+      padding: 15px 18px;
+      font-size: 15.5px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      transition: transform 0.16s ease, opacity 0.16s ease, box-shadow 0.16s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: #0b2619;
+      box-shadow: 0 10px 26px rgba(212, 175, 55, 0.30);
+      margin-bottom: 12px;
+    }
+    .btn-install {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text);
+      border: 1px solid rgba(212, 175, 55, 0.42);
+      margin-bottom: 14px;
+      display: none;
+    }
+    .btn-install.show { display: flex; }
+    .ios-tip {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      border-radius: 14px;
+      padding: 11px 14px;
+      font-size: 12.5px;
+      line-height: 1.65;
+      color: var(--muted);
+    }
+    .ios-tip strong { color: var(--gold-light); }
+    .splash { display: none; }
+    .splash .spinner {
+      width: 28px;
+      height: 28px;
+      margin: 18px auto 0;
+      border: 3px solid rgba(212, 175, 55, 0.25);
+      border-top-color: var(--gold);
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    body.launching .setup { display: none; }
+    body.launching .splash { display: block; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="icon-wrap">
+      <img src="icon-192.png" alt="المذاق المغربي">
+    </div>
+
+    <div class="splash">
+      <h1>غرفة عمليات المذاق المغربي</h1>
+      <p class="sub">جاري الفتح...</p>
+      <div class="spinner"></div>
+    </div>
+
+    <div class="setup">
+      <h1>غرفة عمليات المذاق المغربي</h1>
+      <p class="sub">لوحة التحكم التشغيلية • 13 فرعاً</p>
+
+      <a class="btn btn-primary" id="openNowBtn" href="https://script.google.com/macros/s/AKfycbyV2ldByCb6EZDkeoqDXoV5e-FtFDrSBRBex8MKSkMRjTNLAyQAG9sgRvCkQop69qnL8Q/exec">
+        🚀 فتح غرفة العمليات الآن
+      </a>
+
+      <button class="btn btn-install" id="installAppBtn" type="button">
+        📲 تثبيت التطبيق على هذا الجهاز
+      </button>
+
+      <div class="ios-tip">
+        <strong>لتثبيته على آيفون وآيباد:</strong><br>
+        في سفاري: زر المشاركة ⬆️ ← إضافة إلى الشاشة الرئيسية
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const TARGET_URL = 'https://script.google.com/macros/s/AKfycbyV2ldByCb6EZDkeoqDXoV5e-FtFDrSBRBex8MKSkMRjTNLAyQAG9sgRvCkQop69qnL8Q/exec';
+
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
+
+    const isInstalledApp =
+      window.matchMedia('(display-mode: standalone)').matches ||
+      window.navigator.standalone === true ||
+      new URLSearchParams(location.search).get('app') === '1';
+
+    if (isInstalledApp) {
+      document.body.classList.add('launching');
+      setTimeout(() => {
+        window.location.replace(TARGET_URL);
+      }, 100);
+    } else {
+      let deferredPrompt = null;
+      const installBtn = document.getElementById('installAppBtn');
+
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredPrompt = e;
+        if (installBtn) installBtn.classList.add('show');
+      });
+
+      if (installBtn) {
+        installBtn.addEventListener('click', async () => {
+          if (!deferredPrompt) return;
+          deferredPrompt.prompt();
+          try { await deferredPrompt.userChoice; } catch (e) {}
+          deferredPrompt = null;
+          installBtn.classList.remove('show');
+        });
+      }
+    }
+  </script>
+</body>
+</html>
